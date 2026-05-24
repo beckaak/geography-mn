@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, shrink-to-fit=no, viewport-fit=cover">
+  <title>Газар зүйн асуудлууд | Дэлхийн тулгамдсан сэдвүүд</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Nunito', system-ui, -apple-system, sans-serif;
+      background: #f4f9f5;
+      color: #1e2f2a;
+      transition: background 0.3s ease, color 0.3s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1rem;
+      background-image: radial-gradient(circle at 15% 30%, rgba(120, 160, 140, 0.08) 0%, transparent 40%);
+    }
+
+    body.dark {
+      background: #121f1c;
+      color: #d4e8df;
+      background-image: radial-gradient(circle at 80% 20%, rgba(60, 100, 85, 0.15) 0%, transparent 40%);
+    }
+
+    .main-wrapper {
+      max-width: 1300px;
+      width: 100%;
+      background: rgba(255, 255, 250, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 3.2rem;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 30px 55px rgba(0, 25, 20, 0.18);
+      border: 1px solid rgba(80, 110, 90, 0.2);
+      transition: background 0.3s, border 0.3s;
+      margin: 0.5rem 0 2rem;
+    }
+
+    body.dark .main-wrapper {
+      background: rgba(22, 36, 32, 0.92);
+      border-color: rgba(90, 130, 115, 0.4);
+      box-shadow: 0 30px 55px rgba(0, 0, 0, 0.5);
+    }
+
+    .header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+    }
+
+    .title-section h1 {
+      font-size: clamp(2.2rem, 7vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #153d2c;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    body.dark .title-section h1 {
+      color: #c6e8d7;
+    }
+    .title-section h1 i {
+      color: #2c684a;
+      font-size: 2.3rem;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #2f4d3e;
+      margin-top: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    body.dark .subtitle {
+      color: #b2cfbe;
+    }
+
+    .theme-toggle {
+      background: #1f4330;
+      border: none;
+      border-radius: 3rem;
+      padding: 0.7rem 1.6rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      color: white;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      transition: 0.25s;
+      font-size: 0.95rem;
+      border: 1px solid #44805a;
+    }
+    body.dark .theme-toggle {
+      background: #2e4f3e;
+      border-color: #7ea38b;
+      color: #f0faf0;
+    }
+    .theme-toggle:hover {
+      background: #2a5a3b;
+    }
+
+    /* Tabs */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 2rem 0 1.8rem;
+      border-bottom: 2px solid #c3d7cc;
+      padding-bottom: 0.9rem;
+    }
+    body.dark .tabs-nav {
+      border-bottom-color: #3f5e4c;
+    }
+    .tab-btn {
+      background: rgba(210, 230, 215, 0.55);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 3rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1e4230;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+    body.dark .tab-btn {
+      background: rgba(30, 48, 38, 0.7);
+      color: #c9e0d2;
+    }
+    .tab-btn i {
+      font-size: 1.1rem;
+    }
+    .tab-btn.active {
+      background: #1f4b32;
+      color: white;
+      box-shadow: 0 10px 20px rgba(20, 60, 30, 0.35);
+    }
+    body.dark .tab-btn.active {
+      background: #3b6d53;
+    }
+
+    .content-panel {
+      background: rgba(255,255,248,0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      padding: 2rem 1.8rem;
+      border: 1px solid #c2dac9;
+      transition: 0.3s;
+      min-height: 360px;
+    }
+    body.dark .content-panel {
+      background: rgba(22, 38, 30, 0.8);
+      border-color: #3c604c;
+    }
+
+    .topic-detail {
+      display: none;
+      animation: fadeSlide 0.3s ease;
+    }
+    .topic-detail.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      0% { opacity: 0.5; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .detail-icon {
+      font-size: 3rem;
+      background: #dff0e4;
+      border-radius: 2rem;
+      padding: 0.7rem;
+      color: #1e5135;
+    }
+    body.dark .detail-icon {
+      background: #2f4e3c;
+      color: #d4f0e0;
+    }
+    .detail-header h2 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #1f4934;
+    }
+    body.dark .detail-header h2 {
+      color: #d4ecdd;
+    }
+
+    .explain-text {
+      font-size: 1.15rem;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+      font-weight: 500;
+      color: #1e3a2c;
+    }
+    body.dark .explain-text {
+      color: #cde3d5;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.3rem;
+      margin-top: 1rem;
+    }
+    .fact-card {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 1.2rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.04);
+      border-left: 6px solid #2c6e49;
+      background: #fafffc;
+    }
+    body.dark .fact-card {
+      background: #1f342a;
+      border-left-color: #5f9b79;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    }
+    .fact-card i {
+      font-size: 1.6rem;
+      color: #1f5e3a;
+      margin-bottom: 0.4rem;
+    }
+    .fact-card h4 {
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .fact-card p {
+      font-size: 0.95rem;
+      color: #2a4737;
+    }
+    body.dark .fact-card p {
+      color: #b9d4c3;
+    }
+
+    .extra-context {
+      margin-top: 1.8rem;
+      background: #ecf6f0;
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.4rem;
+      font-style: italic;
+      border-left: 5px solid #386f4b;
+    }
+    body.dark .extra-context {
+      background: #233b30;
+      border-left-color: #5d9170;
+    }
+
+    .footer-note {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #e2f0e7;
+      border-radius: 2rem;
+      padding: 1rem 1.8rem;
+      font-weight: 600;
+    }
+    body.dark .footer-note {
+      background: #1e372b;
+    }
+    .lang-badge {
+      background: #153b26;
+      color: white;
+      padding: 0.4rem 1.6rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .main-wrapper {
+        padding: 1.5rem 1rem;
+      }
+      .tab-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-wrapper">
+    <div class="header-flex">
+      <div class="title-section">
+        <h1>
+          <i class="fas fa-globe-asia"></i> Газар зүйн асуудлууд
+        </h1>
+        <div class="subtitle">
+          <i class="fas fa-map-marker-alt"></i> Дэлхийн тулгамдсан таван сэдэв · Бүлэг 7
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Гэрэл/бараан горим">
+        <i class="fas fa-moon"></i> <span>Бараан</span>
+      </button>
+    </div>
+
+    <!-- Tabs navigation -->
+    <div class="tabs-nav" role="tablist">
+      <button class="tab-btn active" data-tab="air" role="tab" aria-selected="true"><i class="fas fa-wind"></i> Агаарын бохирдол</button>
+      <button class="tab-btn" data-tab="water" role="tab"><i class="fas fa-water"></i> Усны хомсдол</button>
+      <button class="tab-btn" data-tab="soil" role="tab"><i class="fas fa-seedling"></i> Хөрсний доройтол</button>
+      <button class="tab-btn" data-tab="forest" role="tab"><i class="fas fa-tree"></i> Дэлхийн ой</button>
+      <button class="tab-btn" data-tab="climate" role="tab"><i class="fas fa-cloud-sun-rain"></i> Уур амьсгалын өөрчлөлт</button>
+    </div>
+
+    <!-- Content panels with enriched information from the textbook -->
+    <div class="content-panel">
+      <!-- Air pollution -->
+      <div class="topic-detail active" id="tab-air">
+        <div class="detail-header">
+          <span class="detail-icon"><i class="fas fa-smog"></i></span>
+          <h2>Агаарын бохирдол</h2>
+        </div>
+        <div class="explain-text">
+          <strong>Агаарын бохирдол</strong> нь хүний эрүүл мэнд, хүрээлэн буй орчинд ноцтой нөлөөлдөг. Гол шалтгаан нь тээврийн хэрэгсэл, дулааны цахилгаан станц, гэр хорооллын утаа, үйлдвэрлэлийн хаягдал юм. Улаанбаатар хотод өвлийн улиралд агаарын чанар эрс муудаж, PM2.5 тоосонцор зөвшөөрөгдөх хэмжээнээс хэд дахин их байдаг. Монгол улсын нийслэлд агаарын бохирдлын 60-70% нь гэр хорооллын нүүрсний шаталтаас үүсдэг.
+        </div>
+        <div class="detail-grid">
+          <div class="fact-card"><i class="fas fa-lungs"></i><h4>Эрүүл мэнд</h4><p>Амьсгалын замын өвчин, зүрх судасны эмгэг, хорт хавдар үүсгэх эрсдэлтэй.</p></div>
+          <div class="fact-card"><i class="fas fa-car"></i><h4>Тээврийн хэрэгсэл</h4><p>Хуучин автомашин, түгжрэл нь нүүрстөрөгчийн дутуу исэл, азотын давхар ислийг ихэсгэдэг.</p></div>
+          <div class="fact-card"><i class="fas fa-fire"></i><h4>Галлагаа</h4><p>Нүүрс, түлшний шаталт нь хүхрийн давхар исэл, үнсэн тоосонцор ялгаруулна.</p></div>
+        </div>
+        <div class="extra-context">
+          <i class="fas fa-book-open"></i> <strong>Сурах бичгээс:</strong> Агаарын бохирдол нь хүлэмжийн хий, хүчиллэг бороо, озоны давхаргын цооролттой шууд холбоотой. Улаанбаатар хотын агаарын бохирдлыг бууруулахад цахилгаан халаагуур, сайжруулсан шахмал түлш нэвтрүүлэх шаардлагатай.
+        </div>
+      </div>
+
+      <!-- Water scarcity -->
+      <div class="topic-detail" id="tab-water">
+        <div class="detail-header">
+          <span class="detail-icon"><i class="fas fa-faucet-drip"></i></span>
+          <h2>Усны хомсдол</h2>
+        </div>
+        <div class="explain-text">
+          <strong>Усны хомсдол</strong> нь цэвэр усны нөөц багасч, хэрэглээг хангахгүй байх асуудал юм. Монгол орны говь, хээрийн бүсэд гүний усны түвшин буурч, гол горхи ширгэж байна. Уур амьсгалын өөрчлөлт, уул уурхайн олборлолт, зохисгүй ус ашиглалт нь нөөцийг хомсдуулж байна. Дэлхийн хүн амын 40% усны хомсдолд өртөж, 2030 он гэхэд 700 сая хүн усны хомсдолоос болж нүүдэллэх магадлалтай.
+        </div>
+        <div class="detail-grid">
+          <div class="fact-card"><i class="fas fa-tint"></i><h4>Цэвэр ус</h4><p>Монголд нэг хүнд ногдох усны нөөц жилд 1200 м³-аас бага бүс нутаг бий.</p></div>
+          <div class="fact-card"><i class="fas fa-mountain"></i><h4>Гол мөрөн</h4><p>Туул, Орхон, Хэрлэн зэрэг голуудын урсац сүүлийн 20 жилд 15-25%-иар буурчээ.</p></div>
+          <div class="fact-card"><i class="fas fa-industry"></i><h4>Уул уурхай</h4><p>Уул уурхайн салбар их хэмжээний ус хэрэглэж, гүний усны түвшинг бууруулдаг.</p></div>
+        </div>
+        <div class="extra-context">
+          <i class="fas fa-book-open"></i> <strong>Сурах бичгээс:</strong> Усны хомсдол нь цөлжилтийг эрчимжүүлж, хөдөө аж ахуй, мал аж ахуйд сөргөөр нөлөөлдөг. Ус хэмнэх технологи, борооны ус цуглуулах систем нэвтрүүлэх нь чухал.
+        </div>
+      </div>
+
+      <!-- Soil degradation -->
+      <div class="topic-detail" id="tab-soil">
+        <div class="detail-header">
+          <span class="detail-icon"><i class="fas fa-earth-americas"></i></span>
+          <h2>Хөрсний доройтол</h2>
+        </div>
+        <div class="explain-text">
+          <strong>Хөрсний доройтол</strong> гэдэг нь хөрсний үржил шим, бүтэц алдагдах үйл явц юм. Монголд малын тоо толгойн хэт өсөлт, бэлчээрийн даац хэтрэлт, ой модны устгал зэргээс шалтгаалан цөлжилт эрчимжиж байна. Нийт нутаг дэвсгэрийн 76% нь цөлжилтөд өртөмтгий. Хөрсний доройтол нь хүнсний аюулгүй байдалд заналхийлж, биологийн олон янз байдлыг бууруулдаг.
+        </div>
+        <div class="detail-grid">
+          <div class="fact-card"><i class="fas fa-horse"></i><h4>Бэлчээрийн даац</h4><p>Малын тоо 70 саяд хүрч, бэлчээрийн даац 2-3 дахин хэтэрсэн.</p></div>
+          <div class="fact-card"><i class="fas fa-wind"></i><h4>Салхины элэгдэл</h4><p>Ургамлан бүрхэвч сийрэгжсэнээр салхи хөрсийг эвдэж, элсний нүүдэл үүсгэдэг.</p></div>
+          <div class="fact-card"><i class="fas fa-seedling"></i><h4>Нөхөн сэргээлт</h4><p>Ойжуулалт, сэлгэн бэлчээрлэлт, хөрс хамгаалсан газар тариалан нэвтрүүлэх шаардлагатай.</p></div>
+        </div>
+        <div class="extra-context">
+          <i class="fas fa-book-open"></i> <strong>Сурах бичгээс:</strong> Хөрсний доройтол нь цөлжилтийн гол шалтгаан бөгөөд Монгол орны 90% нутаг цөлжилтийн эрсдэлд байна. "Цөлжилттэй тэмцэх үндэсний хөтөлбөр" хэрэгжиж байгаа.
+        </div>
+      </div>
+
+      <!-- Global forests -->
+      <div class="topic-detail" id="tab-forest">
+        <div class="detail-header">
+          <span class="detail-icon"><i class="fas fa-tree"></i></span>
+          <h2>Дэлхийн ой</h2>
+        </div>
+        <div class="explain-text">
+          <strong>Дэлхийн ой</strong> нь нүүрстөрөгчийн давхар ислийг шингээж, хүчилтөрөгч үйлдвэрлэдэг. Ой мод нь биологийн олон янз байдлын амьдрах орчин бөгөөд уур амьсгалыг зохицуулдаг. Гэвч хууль бус мод бэлтгэл, ойн түймэр, хөдөө аж ахуйн зориулалтаар ойг устгаж байна. Монгол орны ойн сан 18.5 сая га бөгөөд нийт нутаг дэвсгэрийн 11.8%-ийг эзэлдэг. Жилд 40-50 мянган га ой түймэрт өртөж байна.
+        </div>
+        <div class="detail-grid">
+          <div class="fact-card"><i class="fas fa-cloud"></i><h4>Нүүрстөрөгчийн сан</h4><p>Ой нь дэлхийн нүүрсхүчлийн хийн 30%-ийг шингээдэг.</p></div>
+          <div class="fact-card"><i class="fas fa-paw"></i><h4>Биологийн олон янз байдал</h4><p>Ховор амьтад, ургамлын 80% ойд амьдардаг.</p></div>
+          <div class="fact-card"><i class="fas fa-fire"></i><h4>Ойн түймэр</h4><p>Жил бүр дэлхийд 4-5 сая га ой түймэрт өртөж байна.</p></div>
+        </div>
+        <div class="extra-context">
+          <i class="fas fa-book-open"></i> <strong>Сурах бичгээс:</strong> Монгол ой нь Сибирийн тайгын өмнөд хязгаар бөгөөд усны горимыг тогтворжуулах, хөрс хамгаалах үүрэгтэй. Ойн санг нэмэгдүүлэх "Тэрбум мод" үндэсний хөдөлгөөн өрнөж байна.
+        </div>
+      </div>
+
+      <!-- Climate change -->
+      <div class="topic-detail" id="tab-climate">
+        <div class="detail-header">
+          <span class="detail-icon"><i class="fas fa-temperature-high"></i></span>
+          <h2>Уур амьсгалын өөрчлөлт</h2>
+        </div>
+        <div class="explain-text">
+          <strong>Уур амьсгалын өөрчлөлт</strong> нь дэлхийн дулаарал, хүлэмжийн хийн ялгаралтай холбоотой. Монголд сүүлийн 80 жилд агаарын температур 2.2°C-аар нэмэгдсэн нь дэлхийн дунджаас 2 дахин их юм. Зуд, ган, цөлжилт нэмэгдэж, мал аж ахуй, усны нөөцөд сөргөөр нөлөөлж байна. Хүлэмжийн хийн ялгарал нь эрчим хүч, хөдөө аж ахуй, тээврийн салбараас ихээхэн үүсдэг.
+        </div>
+        <div class="detail-grid">
+          <div class="fact-card"><i class="fas fa-chart-line"></i><h4>Температурын өсөлт</h4><p>Монголд дулаарал дэлхийн дунджаас 2-3 дахин хурдан явагдаж байна.</p></div>
+          <div class="fact-card"><i class="fas fa-snowflake"></i><h4>Зуд ба ган</h4><p>Сүүлийн 20 жилд зуд, гангийн давтамж 2 дахин нэмэгджээ.</p></div>
+          <div class="fact-card"><i class="fas fa-hand-holding-heart"></i><h4>Дасан зохицох</h4><p>Сэргээгдэх эрчим хүч, ус хэмнэх технологи, ногоон хөгжил зайлшгүй.</p></div>
+        </div>
+        <div class="extra-context">
+          <i class="fas fa-book-open"></i> <strong>Сурах бичгээс:</strong> Уур амьсгалын өөрчлөлтөд дасан зохицох нь Монгол улсын тэргүүлэх чиглэл болсон. Парисын хэлэлцээрт нэгдэн, хүлэмжийн хийг 2030 он гэхэд 22.7%-иар бууруулах үүрэг хүлээсэн.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <p><i class="fas fa-leaf"></i> Байгаль дэлхийгээ хамгаалах нь бидний үүрэг. · Газарзүй XI сурах бичиг</p>
+      <span class="lang-badge"><i class="fas fa-language"></i> Монгол хэл</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const detailPanels = document.querySelectorAll('.topic-detail');
+
+      function switchTab(tabId) {
+        detailPanels.forEach(panel => panel.classList.remove('active'));
+        tabButtons.forEach(btn => {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-selected', 'false');
+        });
+        const activePanel = document.getElementById(tab-${tabId});
+        if (activePanel) activePanel.classList.add('active');
+        const activeButton = Array.from(tabButtons).find(btn => btn.dataset.tab === tabId);
+        if (activeButton) {
+          activeButton.classList.add('active');
+          activeButton.setAttribute('aria-selected', 'true');
+        }
+      }
+
+      tabButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          const tabId = this.dataset.tab;
+          if (tabId) switchTab(tabId);
+        });
+      });
+
+      const themeToggle = document.getElementById('themeToggle');
+      const body = document.body;
+      const icon = themeToggle.querySelector('i');
+      const spanText = themeToggle.querySelector('span');
+
+      function setDarkMode(isDark) {
+        if (isDark) {
+          body.classList.add('dark');
+          icon.className = 'fas fa-sun';
+          spanText.textContent = 'Гэрэлт';
+          localStorage.setItem('geoTheme', 'dark');
+        } else {
+          body.classList.remove('dark');
+          icon.className = 'fas fa-moon';
+          spanText.textContent = 'Бараан';
+          localStorage.setItem('geoTheme', 'light');
+        }
+      }
+
+      const savedTheme = localStorage.getItem('geoTheme');
+      if (savedTheme === 'dark') {
+        setDarkMode(true);
+      } else {
+        setDarkMode(false);
+      }
+
+      themeToggle.addEventListener('click', () => {
+        setDarkMode(!body.classList.contains('dark'));
+      });
+
+      if (!document.querySelector('.topic-detail.active')) {
+        const firstPanel = document.getElementById('tab-air');
+        if (firstPanel) firstPanel.classList.add('active');
+        const firstBtn = document.querySelector('.tab-btn[data-tab="air"]');
+        if (firstBtn) {
+          firstBtn.classList.add('active');
+          firstBtn.setAttribute('aria-selected', 'true');
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
